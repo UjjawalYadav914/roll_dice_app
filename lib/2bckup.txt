@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyWidget());
+}
+
+class MyWidget extends StatefulWidget {
+  const MyWidget({super.key});
+
+  @override
+  State<MyWidget> createState() => _MyWidgetState();
+}
+
+class _MyWidgetState extends State<MyWidget> {
+  var name = 'Ujjawal';
+  void changeName(String updatedname) {
+    setState(() {
+      name = updatedname;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Column(
+            children: [
+              Text(name, style: TextStyle(fontSize: 60)),
+              TextButton(
+                onPressed: () {
+                  changeName('Ankit');
+                },
+                child: Text('Change To'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

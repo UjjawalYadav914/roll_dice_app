@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text(
+            'Flutter Page',
+            style: TextStyle(color: Colors.white),
+          ),
+          backgroundColor: Colors.black,
+          centerTitle: true,
+        ),
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Container(
+                      height: 100,
+                      width: size.width * 0.33,
+                      color: Colors.blue,
+                      child: Center(child: Text('Container 1')),
+                    ),
+                    Container(
+                      height: 100,
+                      width: size.width * 0.34,
+                      color: Colors.orange,
+                      child: Center(child: Text('Container 2')),
+                    ),
+                    Container(
+                      height: 100,
+                      width: size.width * 0.33,
+                      color: Colors.blue,
+                      child: Center(child: Text('Container 3')),
+                    ),
+                    Container(
+                      height: 100,
+                      width: size.width * 0.33,
+                      color: Colors.blue,
+                      child: Center(child: Text('Container 3')),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                height: 200,
+                width: size.width,
+                color: const Color.fromARGB(255, 222, 243, 33),
+                child: Center(child: Text('Container 1')),
+              ),
+              Container(
+                height: 200,
+                width: size.width,
+                color: Colors.red,
+                child: Center(child: Text('Container 2')),
+              ),
+              Container(
+                height: 400,
+                width: size.width,
+                color: const Color.fromARGB(255, 33, 243, 243),
+                child: Center(child: Text('Container 3')),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
